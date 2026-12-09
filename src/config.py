@@ -1,13 +1,32 @@
 # Model & Vector DB Configuration
+# IMPORTANT: EMBEDDING_MODEL must match the exact model used in Monash_RAG_(3).ipynb
 EMBEDDING_MODEL = "models/gemini-embedding-2"
 LLM_MODEL = "gemini-3.5-flash-lite"
+LLM_TEMPERATURE = 0
 CHROMA_DIR = "./chroma_db"
 COLLECTION_NAME = "monash_undergrad"
 
 # Retrieval Hyperparameters
-RETRIEVER_K = 6
-RETRIEVER_FETCH_K = 15
-MAX_HISTORY_TURNS = 6  # Keep last 3 Q&A pairs to control token usage
+RETRIEVER_K = 8
+RETRIEVER_FETCH_K = 20
+RETRIEVER_LAMBDA_MULT = 0.75  # Higher = favor relevance over diversity so adjacent course chunks aren't dropped
+HYBRID_VECTOR_WEIGHT = 0.6    # Semantic similarity (MMR)
+HYBRID_BM25_WEIGHT = 0.4      # Keyword / exact course & unit codes (e.g., S2010, FIT1045)
+MAX_EXPANDED_SOURCES = 3      # Expand top N matched URLs to include sibling chunks (full page coverage)
+MAX_CONTEXT_CHUNKS = 30       # Safety cap on total chunks sent to the LLM (~6k tokens)
+MAX_HISTORY_TURNS = 6         # Keep last 3 Q&A pairs to control token usage
+
+# UI Defaults
+WELCOME_MESSAGE = "Hi! Ask me anything about Monash Malaysia undergraduate programs."
+DEFAULT_FACULTIES = [
+    "engineering",
+    "business",
+    "information-technology",
+    "science",
+    "arts",
+    "medicine",
+    "pharmacy",
+]
 
 # Security & Rate Limiting
 MAX_INPUT_CHARS = 400

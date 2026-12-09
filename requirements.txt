@@ -1,8 +1,11 @@
-streamlit
-langchain
-langchain-community
-langchain-classic
-langchain-google-genai
-langchain-chroma
-chromadb
-pysqlite3-binary; sys_platform == 'linux'
+# Pin exact versions from your Colab environment (`pip show <pkg>`) so
+# the ChromaDB SQLite schema built in Colab always matches Streamlit Cloud.
+streamlit>=1.38.0,<2.0.0
+langchain>=1.0.0,<2.0.0
+langchain-community>=0.3.0,<2.0.0
+langchain-classic>=1.0.0,<2.0.0
+langchain-google-genai>=2.0.0,<5.0.0
+langchain-chroma>=0.2.0,<2.0.0
+chromadb>=0.6.0,<2.0.0
+rank-bm25>=0.2.2,<1.0.0
+pysqlite3-binary>=0.5.0; sys_platform == 'linux'
